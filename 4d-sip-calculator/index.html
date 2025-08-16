@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4D + SIP Calculator</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>4D + SIP Calculator</h1>
+    <nav class="tabs" role="tablist" aria-label="Main calculators">
+      <button class="tab is-active" data-target="#vectors">4D Vectors</button>
+      <button class="tab" data-target="#matrices">4x4 Matrices</button>
+      <button class="tab" data-target="#quaternions">Quaternions</button>
+      <button class="tab" data-target="#sip">SIP</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 4D Vectors -->
+    <section id="vectors" class="panel is-active" role="tabpanel" aria-labelledby="tab-vectors">
+      <h2>4D Vector Calculator</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Inputs</h3>
+          <div class="grid-2">
+            <div>
+              <label>Vector A (w, x, y, z)</label>
+              <div class="vector-input">
+                <input id="vecA-w" type="number" step="any" placeholder="w" />
+                <input id="vecA-x" type="number" step="any" placeholder="x" />
+                <input id="vecA-y" type="number" step="any" placeholder="y" />
+                <input id="vecA-z" type="number" step="any" placeholder="z" />
+              </div>
+            </div>
+            <div>
+              <label>Vector B (w, x, y, z)</label>
+              <div class="vector-input">
+                <input id="vecB-w" type="number" step="any" placeholder="w" />
+                <input id="vecB-x" type="number" step="any" placeholder="x" />
+                <input id="vecB-y" type="number" step="any" placeholder="y" />
+                <input id="vecB-z" type="number" step="any" placeholder="z" />
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="btn-vec-add">A + B</button>
+            <button id="btn-vec-sub">A − B</button>
+            <button id="btn-vec-dot">Dot(A, B)</button>
+            <button id="btn-vec-norms">‖A‖, ‖B‖</button>
+            <button id="btn-vec-distance">Distance(A, B)</button>
+            <button id="btn-vec-angle">Angle(A, B)</button>
+            <button class="secondary" id="btn-vec-clear">Clear</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Results</h3>
+          <pre id="vec-results" class="results"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4x4 Matrices -->
+    <section id="matrices" class="panel" role="tabpanel" aria-labelledby="tab-matrices">
+      <h2>4x4 Matrix Calculator</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Matrix M</h3>
+          <div id="matrix-M" class="matrix"></div>
+        </div>
+        <div class="card">
+          <h3>Matrix N</h3>
+          <div id="matrix-N" class="matrix"></div>
+        </div>
+        <div class="card">
+          <h3>4D Vector v (w, x, y, z)</h3>
+          <div class="vector-input">
+            <input id="mat-v-w" type="number" step="any" placeholder="w" />
+            <input id="mat-v-x" type="number" step="any" placeholder="x" />
+            <input id="mat-v-y" type="number" step="any" placeholder="y" />
+            <input id="mat-v-z" type="number" step="any" placeholder="z" />
+          </div>
+        </div>
+        <div class="card">
+          <h3>Operations</h3>
+          <div class="actions">
+            <button id="btn-mat-mul">M × N</button>
+            <button id="btn-mat-transpose">Transpose(M)</button>
+            <button id="btn-mat-det">det(M)</button>
+            <button id="btn-mat-inv">M⁻¹</button>
+            <button id="btn-mat-mv">M × v</button>
+            <button class="secondary" id="btn-mat-clear">Clear</button>
+          </div>
+        </div>
+        <div class="card wide">
+          <h3>Results</h3>
+          <pre id="mat-results" class="results"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quaternions -->
+    <section id="quaternions" class="panel" role="tabpanel" aria-labelledby="tab-quaternions">
+      <h2>Quaternion Calculator (w, x, y, z)</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Inputs</h3>
+          <div class="grid-2">
+            <div>
+              <label>q1</label>
+              <div class="vector-input">
+                <input id="q1-w" type="number" step="any" placeholder="w" />
+                <input id="q1-x" type="number" step="any" placeholder="x" />
+                <input id="q1-y" type="number" step="any" placeholder="y" />
+                <input id="q1-z" type="number" step="any" placeholder="z" />
+              </div>
+            </div>
+            <div>
+              <label>q2</label>
+              <div class="vector-input">
+                <input id="q2-w" type="number" step="any" placeholder="w" />
+                <input id="q2-x" type="number" step="any" placeholder="x" />
+                <input id="q2-y" type="number" step="any" placeholder="y" />
+                <input id="q2-z" type="number" step="any" placeholder="z" />
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="btn-q-mul">q1 × q2</button>
+            <button id="btn-q-conj">conj(q1)</button>
+            <button id="btn-q-norm">‖q1‖</button>
+            <button id="btn-q-normalize">normalize(q1)</button>
+            <button id="btn-q-inv">q1⁻¹</button>
+            <button class="secondary" id="btn-q-clear">Clear</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Results</h3>
+          <pre id="q-results" class="results"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIP -->
+    <section id="sip" class="panel" role="tabpanel" aria-labelledby="tab-sip">
+      <h2>SIP Calculator</h2>
+      <div class="subtabs" role="tablist" aria-label="SIP types">
+        <button class="subtab is-active" data-target="#sip-regular">Regular SIP</button>
+        <button class="subtab" data-target="#sip-stepup">Step-up SIP</button>
+        <button class="subtab" data-target="#sip-lumpsum">Lumpsum</button>
+      </div>
+
+      <div id="sip-regular" class="subpanel is-active">
+        <div class="card-grid">
+          <div class="card">
+            <h3>Inputs</h3>
+            <label>Monthly Investment</label>
+            <input id="sip-monthly" type="number" step="any" placeholder="e.g., 10000" />
+            <label>Expected Return (p.a. %)</label>
+            <input id="sip-rate" type="number" step="any" placeholder="e.g., 12" />
+            <label>Duration (years)</label>
+            <input id="sip-years" type="number" step="1" placeholder="e.g., 15" />
+            <div class="actions">
+              <button id="btn-sip-calc">Calculate</button>
+              <button class="secondary" id="btn-sip-clear">Clear</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Summary</h3>
+            <div id="sip-summary" class="summary"></div>
+          </div>
+          <div class="card wide">
+            <h3>Growth</h3>
+            <canvas id="sip-chart" height="120"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div id="sip-stepup" class="subpanel">
+        <div class="card-grid">
+          <div class="card">
+            <h3>Inputs</h3>
+            <label>Starting Monthly Investment</label>
+            <input id="stepup-monthly" type="number" step="any" placeholder="e.g., 10000" />
+            <label>Annual Step-up (%)</label>
+            <input id="stepup-percent" type="number" step="any" placeholder="e.g., 10" />
+            <label>Expected Return (p.a. %)</label>
+            <input id="stepup-rate" type="number" step="any" placeholder="e.g., 12" />
+            <label>Duration (years)</label>
+            <input id="stepup-years" type="number" step="1" placeholder="e.g., 15" />
+            <div class="actions">
+              <button id="btn-stepup-calc">Calculate</button>
+              <button class="secondary" id="btn-stepup-clear">Clear</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Summary</h3>
+            <div id="stepup-summary" class="summary"></div>
+          </div>
+          <div class="card wide">
+            <h3>Growth</h3>
+            <canvas id="stepup-chart" height="120"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div id="sip-lumpsum" class="subpanel">
+        <div class="card-grid">
+          <div class="card">
+            <h3>Inputs</h3>
+            <label>Initial Investment (lumpsum)</label>
+            <input id="lump-principal" type="number" step="any" placeholder="e.g., 500000" />
+            <label>Expected Return (p.a. %)</label>
+            <input id="lump-rate" type="number" step="any" placeholder="e.g., 12" />
+            <label>Duration (years)</label>
+            <input id="lump-years" type="number" step="1" placeholder="e.g., 15" />
+            <div class="actions">
+              <button id="btn-lump-calc">Calculate</button>
+              <button class="secondary" id="btn-lump-clear">Clear</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Summary</h3>
+            <div id="lump-summary" class="summary"></div>
+          </div>
+          <div class="card wide">
+            <h3>Growth</h3>
+            <canvas id="lump-chart" height="120"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Built with ❤️ — 4D Math and Financial SIP Calculators</span>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
